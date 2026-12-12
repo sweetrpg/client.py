@@ -94,9 +94,7 @@ jobs:
 
       - name: Build sdist/wheel
         id: build
-        run: |
-          uv pip install build
-          python -m build
+        run: uv build
 
       # PyPI rejected a token-authenticated publish here: "Uploading new files to releases
       # older than 14 days is not allowed" (dormant since 2022). Trusted Publisher configured
