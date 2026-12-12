@@ -26,6 +26,7 @@ concurrency: release
 # https://github.com/pypa/gh-action-pypi-publish/issues/166.
 jobs:
   publish:
+    environment: release
     runs-on: ubuntu-latest
     services:
       redis:
@@ -39,12 +40,24 @@ jobs:
           --health-retries 5
 
     steps:
+      - name: Fetch CI app key from Akeyless
+        id: akeyless
+        uses: akeyless-community/akeyless-github-action@a24ec175da29f6d0b6856c4bb4190d819973ece6 # v1.3.2
+        with:
+          access-id: ${{ vars.AKEYLESS_ACCESS_ID }}
+          access-type: jwt
+          export-secrets-to-environment: false
+          static-secrets: |
+            - name: "/sweetrpg/ci/github-app"
+              output-name: "private-key"
+              key: "private_key"
+
       - name: Generate token
         id: ci_token
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.SRPG_CI_APP_ID }}
-          private-key: ${{ secrets.SRPG_CI_PRIVATE_KEY }}
+          private-key: ${{ steps.akeyless.outputs.private-key }}
 
       - name: Resolve tag
         id: resolve_tag
@@ -63,7 +76,7 @@ jobs:
 
       - name: Install Python
         id: install_python
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.14"
 
@@ -100,7 +113,7 @@ jobs:
 
       - name: Create GitHub Release
         id: github_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.resolve_tag.outputs.tag }}
           body_path: RELEASE_NOTES.md
