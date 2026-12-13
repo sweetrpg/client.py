@@ -1,3 +1,22 @@
+## [0.1.3] - 2026-12-12
+
+### 🐛 Bug Fixes
+
+- *(ci)* Look up the lockfile update branch without a 404 body
+
+### 📚 Documentation
+
+- Add the feature work checkpoint pointer
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* Merge master into develop after v0.1.2
+- Commit lockfile updates as sweetrpg-ci through the GitHub API
+- Open lockfile updates as pull requests
+- Update dependencies (uv lock --upgrade)
+- Grant id-token to release and deploy workflow callers
+- Call the shared lockfile update workflow
+- Read the CI app key from Akeyless in the release workflow
 ## [0.1.2] - 2026-08-28
 
 ### 🐛 Bug Fixes
