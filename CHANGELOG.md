@@ -1,3 +1,13 @@
+## [0.1.4] - 2026-12-13
+
+### 🐛 Bug Fixes
+
+- *(ci)* Build the release artifacts with uv build
+
+### ⚙️ Miscellaneous Tasks
+
+- Drop the pull_request trigger from tag-release
+- *(release)* Merge master into develop after v0.1.3
 ## [0.1.3] - 2026-12-12
 
 ### 🐛 Bug Fixes
